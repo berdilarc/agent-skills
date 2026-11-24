@@ -36,7 +36,8 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
 
 5. **Look for a PR template**
    - Check `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `pull_request_template.md`, `docs/pull_request_template.md` (case-insensitive), and `.github/PULL_REQUEST_TEMPLATE/`. If that directory has several templates, pick the best fit and say which.
-   - If found, follow it: keep its headings and order, fill each section, remove HTML comments, and only tick checklist items the changes clearly satisfy. Leave a section's prompt unanswered rather than inventing an answer.
+   - If found, follow it: keep its headings and order, fill each section, follow any instructions in its HTML comments (such as deleting a section that doesn't apply), then remove the comments. Leave a section's prompt unanswered rather than inventing an answer.
+   - Checklists: tick items the changes clearly satisfy, and also tick items that don't apply to the change, appending ` (N/A)` in uppercase (for example `- [x] No billable resources left running unintentionally (N/A)`). Leave unticked only items still outstanding or not verified, so an unticked box always means work is left, and name them in your reply.
 
 6. **Compose**
    - **Title:** imperative, no trailing period, 72 characters or fewer. Use Conventional Commits style (`type(scope): subject`) if the branch commits or `git log -n 15 --oneline` on the base use it. For a single-commit branch, the commit subject is usually the right title.
@@ -66,7 +67,7 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
    - `mkdir -p <root>/scratchpad/drafts`, then overwrite `PR_TITLE.txt` (the title on one line, ending in a newline) and `PR_BODY.md` (the body, ending in a newline). No code fences around the content.
    - `git check-ignore -q scratchpad/drafts/PR_TITLE.txt scratchpad/drafts/PR_BODY.md` (run from the root). If they aren't ignored, warn the user.
 
-8. **Reply briefly** with the title, the body, the file paths, any warnings (uncommitted changes, unpushed commits, no upstream, mixed concerns), and the command to run:
+8. **Reply briefly** with the title, the body, the file paths, any warnings (uncommitted changes, unpushed commits, no upstream, or mixed concerns), and the command to run:
 
    ```sh
    gh pr create --base <base> --title "$(cat scratchpad/drafts/PR_TITLE.txt)" --body-file scratchpad/drafts/PR_BODY.md
