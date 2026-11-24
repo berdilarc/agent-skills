@@ -32,7 +32,8 @@ Write a commit message for the **staged** changes to `<repo-root>/scratchpad/dra
 
    - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
    - Scope is optional. Use it only when the change clearly belongs to one module, or when the log uses scopes.
-   - Subject: imperative mood, lowercase, no trailing period, aim for 50 characters or fewer, never more than 72.
+   - Subject: imperative mood, no trailing period, aim for 50 characters or fewer, never more than 72.
+   - Case: start with a lowercase word (usually the verb) and write ordinary words in lowercase, but keep the usual spelling of acronyms and proper names, such as `API`, `IaC`, `CI/CD`, `IAM`, `GitHub`, and `Terraform`. This passes commitlint's default `subject-case` rule, which rejects only subjects written entirely in sentence case, start case, Pascal case, or upper case.
    - **Be succinct.** The default is a subject line only. Add a body (blank line, wrapped at 72 characters, a few short lines at most) only when the *why* isn't obvious from the subject.
    - Breaking change: add `!` after the type or scope and a `BREAKING CHANGE: <what breaks>` footer.
    - Don't invent issue references.
@@ -54,6 +55,12 @@ Staged: a new `--json` flag in `cli/output.go` →
 
 ```text
 feat(cli): add --json output flag
+```
+
+Staged: the Cloud Billing API added to the APIs enabled in the IaC project →
+
+```text
+feat(org-setup): enable the Cloud Billing API in the IaC project
 ```
 
 Staged: a retry loop around an HTTP call, fixing intermittent CI failures →

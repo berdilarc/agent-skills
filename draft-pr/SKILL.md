@@ -40,6 +40,7 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
 
 6. **Compose**
    - **Title:** imperative, no trailing period, 72 characters or fewer. Use Conventional Commits style (`type(scope): subject`) if the branch commits or `git log -n 15 --oneline` on the base use it. For a single-commit branch, the commit subject is usually the right title.
+   - **Title case:** start with a lowercase word (usually the verb) and write ordinary words in lowercase, but keep the usual spelling of acronyms and proper names, such as `API`, `IaC`, `CI/CD`, `IAM`, `GitHub`, and `Terraform`. Apply this even when reusing a commit subject that doesn't follow it.
    - **Body without a template:** this structure is a recommendation, not a requirement. Use, drop, or add sections based on what you gathered:
 
      ```markdown
