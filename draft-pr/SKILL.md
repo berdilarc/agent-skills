@@ -65,7 +65,7 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
 
 7. **Write the files**
    - `mkdir -p <root>/scratchpad/drafts`, then overwrite `PR_TITLE.txt` (the title on one line, ending in a newline) and `PR_BODY.md` (the body, ending in a newline). No code fences around the content.
-   - `git check-ignore -q scratchpad/drafts/PR_TITLE.txt scratchpad/drafts/PR_BODY.md` (run from the root). If they aren't ignored, warn the user.
+   - `git check-ignore -q scratchpad/drafts/PR_TITLE.txt` and `git check-ignore -q scratchpad/drafts/PR_BODY.md`, as two separate commands because `-q` accepts only one path (run from the root). If either file isn't ignored, warn the user.
 
 8. **Reply briefly** with the title, the body, the file paths, any warnings (uncommitted changes, unpushed commits, no upstream, or mixed concerns), and the command to run:
 
