@@ -51,7 +51,7 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
 
      ## Testing
 
-     How it was verified, or "Not tested."
+     Verification a reviewer can't see in CI, or "Not tested." Omit the section when CI covers it.
 
      ## Notes
 
@@ -60,6 +60,8 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
 
      A one-line docs fix may need just a sentence. A large or risky change may need more. Omit empty sections.
    - **Be succinct.** Explain intent and impact; don't restate the diff file by file.
+   - **Only what this PR changes and why.** Leave out context a reviewer can find in the repo, CI output, or public docs: permissions or configuration that already exist, how a library, provider, or tool behaves, and which linters, scanners, or checks the repo runs and their results. Mention existing context only when the change depends on it in a non-obvious way, such as a manual step or a risk.
+   - **Verification:** state only what a reviewer can't see elsewhere, such as a manual test and its outcome, or a check to do after deployment. Omit routine CI checks and local runs that CI repeats.
    - Never invent test results or issue references. Add `Closes #N` only when the branch name or commit messages reference that issue.
    - If the branch mixes unrelated concerns, write the best single description and suggest splitting the PR in your reply.
 
