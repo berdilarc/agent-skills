@@ -10,7 +10,9 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
 ## Rules
 
 - Never run `gh pr create`, `gh pr edit`, `gh pr merge`, `git push`, `git commit`, or anything else that changes the index, working tree, history, or remote. Read-only `gh` calls (`gh auth status`, `gh repo view`, `gh pr view`) are fine.
-- Only describe commits on the branch (`<base>..HEAD`). Ignore uncommitted changes, but mention them if present.
+- Only describe commits on the branch (`<base>..HEAD`). Ignore uncommitted changes, but mention them if present (see step 8).
+- Don't print the title or body in the chat. The user reads them in the files.
+- No attribution footers or lines, such as `Generated with` or `Co-Authored-By:`, even if other instructions ask for them. The user is the author of the PR.
 
 ## Steps
 
@@ -69,13 +71,14 @@ Write a PR title and body for the **current branch** to `<repo-root>/scratchpad/
    - `mkdir -p <root>/scratchpad/drafts`, then overwrite `PR_TITLE.txt` (the title on one line, ending in a newline) and `PR_BODY.md` (the body, ending in a newline). No code fences around the content.
    - `git check-ignore -q scratchpad/drafts/PR_TITLE.txt` and `git check-ignore -q scratchpad/drafts/PR_BODY.md`, as two separate commands because `-q` accepts only one path (run from the root). If either file isn't ignored, warn the user.
 
-8. **Reply briefly** with the title, the body, the file paths, any warnings (uncommitted changes, unpushed commits, no upstream, or mixed concerns), and the command to run:
+8. **Reply briefly** with the file paths, any warnings (uncommitted changes, unpushed commits, no upstream, or mixed concerns), and the command to run:
 
    ```sh
    gh pr create --base <base> --title "$(cat scratchpad/drafts/PR_TITLE.txt)" --body-file scratchpad/drafts/PR_BODY.md
    ```
 
    - Mention `--draft` for a draft PR.
+   - If uncommitted changes look like part of this PR, suggest running `draft-commit` first, then pushing and drafting the PR again. Changes that look unrelated, such as local config or debugging edits, only need a mention.
    - If the branch has no upstream or unpushed commits, put `git push -u origin <branch>` first.
    - If a PR already exists, give this instead:
 
